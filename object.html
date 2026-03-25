@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Object practice</title>
+    <style>
+      .student-info {
+        background-color: white;
+        margin: 10px;
+        padding: 10px;
+        width: 30%;
+        border-radius: 10px;
+      }
+        .first-student {
+            background-color: lightblue;
+        }
+        .second-student {
+            background-color: lightgreen;
+        }
+        .third-student {
+            background-color: lightyellow;
+        }
+
+    </style>
+  </head>
+  <body>
+    <div
+      style="
+        background-color: lightgrey;
+        margin: 10px;
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+      "
+
+    ></div>
+
+    <script>
+      const students = [
+        {
+          name: "Ikong Jessi",
+          age: 30,
+          course: "ASoftware Engineering",
+          tel: +2347017889065,
+        },
+        {
+          name: "Oguzie Jane",
+          age: 25,
+          course: "Computer Science",
+          tel: +2347017889066,
+        },
+        {
+          name: "Jolayemi David",
+          age: 30,
+          course: "Cyber Security",
+          tel: +2347017889067,
+        },
+      ];
+
+      let studentList = document.querySelector("div");
+
+      students.forEach((student, index) => {
+        let studentInfo = document.createElement("div");
+        studentInfo.classList.add("student-info");
+        if (index === 0) studentInfo.classList.add("first-student");
+        if (index === 1) studentInfo.classList.add("second-student");
+        if (index === 2) studentInfo.classList.add("third-student");
+
+        studentInfo.innerHTML += `
+                <h1>Name: ${student.name}</h1>
+                <h2>School: GoMyCode</h2>
+                <h3>Age: ${student.age}</h3>
+                <h3>Course: ${student.course}</h3>
+                <h3>Tel: ${student.tel}</h3>
+            `;
+        studentList.appendChild(studentInfo);
+      });
+    </script>
+  </body>
+</html>
